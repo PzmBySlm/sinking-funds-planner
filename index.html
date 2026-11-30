@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinking Funds Calculator and Planner with Printable Sheets</title>
+<meta name="description" content="Free sinking funds calculator and planner. Add your funds, see the monthly and per-paycheck amount for each, and print a one-page tracker for every fund in A6, A5, A4 or Letter. Your data stays in your browser.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --ink:#08080b; --paper:#ffffff; --cream:#f7f3ec; --text:#14141a; --muted:#55555f;
+  --line:#d9d4c8; --card:#ffffff; --bg:#f7f3ec; --accent:#08080b; --accent-text:#ffffff;
+  --focus:#5b49e0; --warn:#8a4b00; --warn-bg:#fff3df; --ok:#16672f;
+  --beam:linear-gradient(90deg,#ff4d6d,#ff9f43,#ffe66d,#5ef38c,#3ee0ff,#8b7bff);
+}
+@media (prefers-color-scheme:dark){
+  :root{--text:#f2efe8;--muted:#b4b2ba;--line:#34343f;--card:#14141a;--bg:#08080b;--accent:#f7f3ec;--accent-text:#08080b;--focus:#a99bff;--warn:#ffcf8a;--warn-bg:#2b2112;--ok:#7ee0a0}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Bahnschrift,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+.bar{height:5px;width:96px;background:var(--beam);border-radius:3px;margin:24px 0 16px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.25rem;margin:32px 0 8px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+input,select{width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--muted);border-radius:8px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.row>div{min-width:0}
+@media (min-width:600px){.row.four{grid-template-columns:2fr 1fr 1fr 1fr}.row.two{grid-template-columns:1fr 1fr}}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.ghost{background:transparent;color:var(--text);border-color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media (min-width:600px){.res{grid-template-columns:repeat(4,1fr)}}
+.res div{background:var(--bg);border-radius:8px;padding:8px 10px;min-width:0}
+.res span{display:block;font-size:.75rem;color:var(--muted)}
+.res b{display:block;font-size:1.05rem;overflow-wrap:anywhere}
+.note{font-size:.9rem;margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn)}
+.note.ok{color:var(--ok);background:var(--bg)}
+.total{border-top:5px solid transparent;border-image:var(--beam) 1}
+.total .res{margin-top:6px}
+.small{font-size:.85rem;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+.companion{margin:12px 0 0}
+.companion a{color:var(--text);font-weight:600}
+ol,ul{padding-left:1.2rem}
+li{margin-bottom:6px}
+/* ---------- print sheets ---------- */
+#sheets{display:none}
+.sheet{break-after:page;page-break-after:always;padding:0;font:12px/1.35 Arial,Helvetica,sans-serif;color:#000}
+.sheet:last-child{break-after:auto;page-break-after:auto}
+.sheet h3{margin:0 0 6px;font-size:1.6em;line-height:1.15;overflow-wrap:anywhere;word-break:break-word;border-bottom:3px solid #000;padding-bottom:4px}
+.sheet .facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;margin:6px 0 8px}
+.sheet .facts div{min-width:0;overflow-wrap:anywhere}
+.sheet .facts span{display:block;font-size:.75em;color:#444;text-transform:uppercase;letter-spacing:.04em}
+.sheet .facts b{font-size:1.1em}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sheet th,.sheet td{border:1px solid #000;padding:0 4px;height:6.2mm;text-align:left;font-size:.95em;overflow:hidden;white-space:nowrap}
+.sheet th{background:#eee;height:auto;padding:3px 4px}
+.sheet .foot{margin-top:6px;font-size:.75em;color:#444}
+.size-a6 .sheet{font-size:9px}.size-a6 .sheet th,.size-a6 .sheet td{height:5mm}
+.size-a5 .sheet{font-size:11px}
+.size-a4 .sheet{font-size:13px}
+.size-letter .sheet{font-size:13px}
+@media print{
+  body{background:#fff;color:#000}
+  .wrap>*:not(#sheets){display:none!important}
+  .wrap{padding:0;max-width:none}
+  #sheets{display:block}
+}
+</style>
+<style id="pagestyle">@page{size:210mm 297mm;margin:10mm}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="bar" aria-hidden="true"></div>
+  <h1>Sinking Funds Planner</h1>
+  <p class="lead">List what you are saving for. See how much to set aside each month and each paycheck, then print a one-page tracker for every fund.</p>
+</header>
+
+<main>
+<section class="card" aria-labelledby="set-h">
+  <h2 id="set-h" style="margin-top:0;font-size:1.05rem">Your settings</h2>
+  <div class="row two">
+    <div><label for="sched">How often are you paid?</label>
+      <select id="sched">
+        <option value="52">Weekly</option>
+        <option value="26" selected>Every two weeks</option>
+        <option value="24">Twice a month</option>
+        <option value="12">Monthly</option>
+      </select></div>
+    <div><label for="psize">Print paper size</label>
+      <select id="psize">
+        <option value="a6">A6 (105 x 148 mm)</option>
+        <option value="a5">A5 (148 x 210 mm)</option>
+        <option value="a4" selected>A4 (210 x 297 mm)</option>
+        <option value="letter">US Letter (8.5 x 11 in)</option>
+      </select></div>
+  </div>
+</section>
+
+<section aria-labelledby="funds-h">
+  <h2 id="funds-h">Your funds</h2>
+  <div id="funds"></div>
+  <div class="actions"><button type="button" id="add">Add a fund</button></div>
+  <p class="small" id="storemsg" role="status"></p>
+</section>
+
+<section class="card total" aria-labelledby="tot-h">
+  <h2 id="tot-h" style="margin-top:0;font-size:1.05rem">All funds together</h2>
+  <div class="res" id="totals" aria-live="polite"></div>
+</section>
+
+<section aria-label="Print">
+  <div class="actions"><button type="button" id="print">Print fund sheets</button></div>
+  <!-- COMPANION_LINK -->
+  <p class="companion" id="companionp" hidden><a href="https://payhip.com/b/UkOBb" id="companion" rel="noopener">Want the full printable tracker set?</a></p>
+  <p class="small">Each fund prints on its own page, in the paper size chosen above. In your print window, set the paper size to match and leave margins on default.</p>
+</section>
+</main>
+
+<section aria-labelledby="how-h">
+  <h2 id="how-h">How to use it</h2>
+  <ol>
+    <li>Press <b>Add a fund</b> and type a name, such as Car repairs or Holiday gifts.</li>
+    <li>Enter the target amount, how much you have already saved, and the date you need the money.</li>
+    <li>Read the monthly amount and the per-paycheck amount for your pay schedule. The totals show all funds together.</li>
+    <li>Choose a paper size and press <b>Print fund sheets</b>. Each fund gets a page with a deposit log to fill in as you save.</li>
+  </ol>
+  <p>The math: the amount still needed is the target minus what you have saved. It is split evenly across the months (or paychecks) left until the due date, and each amount is rounded up to the next cent so you reach the target.</p>
+  <p class="small">Your funds are saved only in this browser on this device. Nothing is sent anywhere. Clearing your browser data removes them.</p>
+</section>
+
+<section aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions</h2>
+  <details><summary>What is a sinking fund?</summary><p>A sinking fund is money you set aside a little at a time for a known future cost, such as car repairs, insurance, gifts or a trip, so the cost does not land all at once.</p></details>
+  <details><summary>How many months does the calculator count?</summary><p>It counts the whole months from today to the due date, rounding a partial month up. If the due date is this month or already passed, the full amount still needed is shown as due now.</p></details>
+  <details><summary>Why is a per-paycheck amount sometimes a cent higher than expected?</summary><p>Amounts are rounded up to the next cent so that saving the same amount every time reaches your target. The last deposit may need to be a few cents less.</p></details>
+  <details><summary>Is my information stored or shared?</summary><p>No. The page does not send anything anywhere. Your funds are kept in your browser's local storage, which stays on your device.</p></details>
+  <p class="small">For planning only, not financial advice.</p>
+</section>
+</div>
+<div id="sheets" class="size-a4" aria-hidden="true"></div>
+
+<script>
+/* MATH-START */
+function parseMoney(v){
+  if(v===null||v===undefined)return 0;
+  var s=String(v).replace(/[$,\s]/g,'');
+  if(!/^\d*\.?\d*$/.test(s)||s===''||s==='.')return 0;
+  var p=s.split('.'),w=p[0]||'0',f=((p[1]||'')+'00').slice(0,2);
+  var c=parseInt(w,10)*100+parseInt(f,10);
+  return isFinite(c)&&c<=1e13?c:0;
+}
+function ceilDiv(a,b){return Math.floor((a+b-1)/b);}
+function parseDate(s){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');
+  if(!m)return null;
+  var y=+m[1],mo=+m[2],d=+m[3],t=new Date(y,mo-1,d);
+  if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)return null;
+  return {y:y,m:mo,d:d};
+}
+/* whole months from today to due, partial month rounded up; 0 means due this month or past */
+function monthsLeft(today,due){
+  var n=(due.y-today.getFullYear())*12+(due.m-(today.getMonth()+1));
+  if(n>0&&due.d>today.getDate())n+=1;
+  return n<0?0:n;
+}
+function calcFund(f,today,ppy){
+  var target=parseMoney(f.target),saved=parseMoney(f.saved);
+  var needed=Math.max(0,target-saved);
+  var due=parseDate(f.due);
+  var status,months=0;
+  if(target===0)status='notarget';
+  else if(needed===0)status='funded';
+  else if(!due)status='nodate';
+  else{
+    months=monthsLeft(today,due);
+    status=months===0?'due':'ok';
+  }
+  var monthly=0,per=0,periods=0;
+  if(status==='ok'||status==='due'){
+    var m=Math.max(1,months);
+    periods=status==="due"?1:Math.max(1,ceilDiv(m*ppy,12));
+    monthly=ceilDiv(needed,m);
+    per=ceilDiv(needed,periods);
+  }
+  return {target:target,saved:saved,needed:needed,months:months,monthly:monthly,per:per,periods:periods,status:status};
+}
+function totals(rs){
+  var t={target:0,saved:0,needed:0,monthly:0,per:0};
+  rs.forEach(function(r){t.target+=r.target;t.saved+=r.saved;t.needed+=r.needed;t.monthly+=r.monthly;t.per+=r.per;});
+  return t;
+}
+/* MATH-END */
+
+var KEY='sinking-funds-v1';
+var funds=[],state={sched:'26',size:'a4'};
+var $=function(id){return document.getElementById(id)};
+var money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function fmt(c){return money.format(c/100)}
+function fmtDate(d){return d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}
+function blank(){return {name:'',target:'',saved:'',due:''};}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({funds:funds,state:state}));$('storemsg').textContent='';}
+  catch(e){$('storemsg').textContent='Saving is turned off in this browser, so your funds will be lost when you close the page.';}
+}
+function load(){
+  try{
+    var d=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(d&&Array.isArray(d.funds)){
+      funds=d.funds.filter(function(f){return f&&typeof f==='object'}).map(function(f){return {name:String(f.name||''),target:String(f.target||''),saved:String(f.saved||''),due:String(f.due||'')}});
+      if(d.state){state.sched=String(d.state.sched||'26');state.size=String(d.state.size||'a4');}
+    }
+  }catch(e){}
+  if(!funds.length)funds=[blank()];
+}
+function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());}
+function el(tag,attrs,text){var e=document.createElement(tag);for(var k in attrs||{})e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;return e;}
+function field(label,id,type,val,extra){
+  var w=el('div'),l=el('label',{'for':id},label),i=el('input',Object.assign({id:id,type:type},extra||{}));
+  i.value=val;w.appendChild(l);w.appendChild(i);return {w:w,i:i};
+}
+function renderFunds(){
+  var box=$('funds');box.textContent='';
+  funds.forEach(function(f,idx){
+    var card=el('div',{'class':'card',role:'group','aria-label':'Fund '+(idx+1)});
+    var row=el('div',{'class':'row four'});
+    var n=field('Fund name','n'+idx,'text',f.name,{maxlength:'80',autocomplete:'off',placeholder:'e.g. Car repairs'});
+    var t=field('Target amount ($)','t'+idx,'text',f.target,{inputmode:'decimal',autocomplete:'off',placeholder:'0.00'});
+    var s=field('Already saved ($)','s'+idx,'text',f.saved,{inputmode:'decimal',autocomplete:'off',placeholder:'0.00'});
+    var d=field('Due date','d'+idx,'date',f.due);
+    [n,t,s,d].forEach(function(x){row.appendChild(x.w)});
+    card.appendChild(row);
+    var res=el('div',{'class':'res','aria-live':'polite'});
+    var note=el('div');
+    card.appendChild(res);card.appendChild(note);
+    var acts=el('div',{'class':'actions'});
+    var del=el('button',{type:'button','class':'ghost','aria-label':'Remove fund '+(idx+1)},'Remove this fund');
+    del.onclick=function(){funds.splice(idx,1);if(!funds.length)funds.push(blank());save();renderFunds();};
+    acts.appendChild(del);card.appendChild(acts);
+    function upd(){f.name=n.i.value;f.target=t.i.value;f.saved=s.i.value;f.due=d.i.value;save();update();}
+    [n,t,s,d].forEach(function(x){x.i.addEventListener('input',upd);x.i.addEventListener('change',upd)});
+    card._res=res;card._note=note;
+    box.appendChild(card);
+  });
+  update();
+}
+function cell(label,val){var d=el('div');d.appendChild(el('span',{},label));d.appendChild(el('b',{},val));return d;}
+function noteFor(r){
+  switch(r.status){
+    case 'notarget':return ['Enter a target amount to see the plan.',''];
+    case 'funded':return ['This fund has reached its target. Nothing more to save.','ok'];
+    case 'nodate':return ['Add a due date to see monthly and per-paycheck amounts.',''];
+    case 'due':return ['The due date is this month or has passed, so the full amount still needed is shown as due now.',''];
+  }
+  return null;
+}
+function update(){
+  var ppy=+state.sched,td=today(),rs=[];
+  var cards=$('funds').children;
+  funds.forEach(function(f,i){
+    var r=calcFund(f,td,ppy);rs.push(r);
+    var c=cards[i];if(!c)return;
+    c._res.textContent='';
+    c._res.appendChild(cell('Still needed',fmt(r.needed)));
+    var active=r.status==='ok'||r.status==='due';
+    c._res.appendChild(cell('Months left',active?String(r.months):'-'));
+    c._res.appendChild(cell('Per month',active?fmt(r.monthly):'-'));
+    c._res.appendChild(cell('Per paycheck',active?fmt(r.per):'-'));
+    c._note.textContent='';c._note.className='';
+    var nf=noteFor(r);
+    if(nf){c._note.className='note '+nf[1];c._note.textContent=nf[0];}
+  });
+  var t=totals(rs);
+  var tt=$('totals');tt.textContent='';
+  tt.appendChild(cell('Total target',fmt(t.target)));
+  tt.appendChild(cell('Total saved',fmt(t.saved)));
+  tt.appendChild(cell('Per month, all funds',fmt(t.monthly)));
+  tt.appendChild(cell('Per paycheck, all funds',fmt(t.per)));
+  renderSheets(rs);
+}
+var ROWS={a6:9,a5:15,a4:26,letter:25};
+function addMonths(d,n){var y=d.getFullYear(),m=d.getMonth()+n,day=d.getDate();var last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,last));}
+function renderSheets(rs){
+  var S=$('sheets');S.className='size-'+state.size;S.textContent='';
+  var td=today(),max=ROWS[state.size]||20;
+  funds.forEach(function(f,i){
+    var r=rs[i];
+    if(r.target===0&&!f.name.trim())return;
+    var sh=el('div',{'class':'sheet'});
+    sh.appendChild(el('h3',{},f.name.trim()||'Untitled fund'));
+    var facts=el('div',{'class':'facts'});
+    var active=r.status==='ok'||r.status==='due';
+    var due=parseDate(f.due);
+    var dueD=due?new Date(due.y,due.m-1,due.d):null;
+    [['Target',fmt(r.target)],['Due date',dueD?fmtDate(dueD):'Not set'],['Saved so far',fmt(r.saved)],['Per month',active?fmt(r.monthly):'-']].forEach(function(p){facts.appendChild(cell(p[0],p[1]))});
+    sh.appendChild(facts);
+    var tb=el('table'),th=el('thead'),hr=el('tr');
+    ['Date','Planned','Deposited','Balance'].forEach(function(h){hr.appendChild(el('th',{},h))});
+    th.appendChild(hr);tb.appendChild(th);
+    var body=el('tbody');
+    for(var k=0;k<max;k++){
+      var tr=el('tr'),planned='',date='';
+      if(r.status==='ok'&&k<r.months){var dd=addMonths(td,k+1);if(dd>dueD)dd=dueD;date=fmtDate(dd);planned=fmt(r.monthly);}
+      else if(r.status==='due'&&k===0){date=fmtDate(td);planned=fmt(r.needed);}
+      [date,planned,'',''].forEach(function(v){tr.appendChild(el('td',{},v))});
+      body.appendChild(tr);
+    }
+    tb.appendChild(body);sh.appendChild(tb);
+    var foot='Planned amounts are rounded up to the next cent. For planning only, not financial advice.';
+    if(r.status==='ok'&&r.months>max)foot='First '+max+' of '+r.months+' months listed; continue the log on paper. '+foot;
+    sh.appendChild(el('div',{'class':'foot'},foot));
+    S.appendChild(sh);
+  });
+  var sz={a6:'105mm 148mm',a5:'148mm 210mm',a4:'210mm 297mm',letter:'8.5in 11in'}[state.size]||'210mm 297mm';
+  $('pagestyle').textContent='@page{size:'+sz+';margin:'+(state.size==='a6'?'6mm':'10mm')+'}';
+}
+$('add').onclick=function(){funds.push(blank());save();renderFunds();var inp=$('n'+(funds.length-1));if(inp)inp.focus();};
+$('sched').onchange=function(){state.sched=this.value;save();update();};
+$('psize').onchange=function(){state.size=this.value;save();update();};
+$('print').onclick=function(){update();window.print();};
+if($('companion').getAttribute('href')!=='#')$('companionp').hidden=false; /* link stays hidden until a real URL is set */
+load();
+$('sched').value=state.sched;$('psize').value=state.size;
+if(!$('sched').value){state.sched='26';$('sched').value='26'}
+if(!$('psize').value){state.size='a4';$('psize').value='a4'}
+renderFunds();
+</script>
+</body>
+</html>

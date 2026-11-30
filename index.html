@@ -135,14 +135,14 @@ li{margin-bottom:6px}
     <li>Read the monthly amount and the per-paycheck amount for your pay schedule. The totals show all funds together.</li>
     <li>Choose a paper size and press <b>Print fund sheets</b>. Each fund gets a page with a deposit log to fill in as you save.</li>
   </ol>
-  <p>The math: the amount still needed is the target minus what you have saved. It is split evenly across the months (or paychecks) left until the due date, and each amount is rounded up to the next cent so you reach the target.</p>
+  <p>The math: the amount still needed is the target minus what you have saved. It is split evenly across the months left until the due date, and the monthly amount is turned into a per-paycheck amount for your pay schedule. Each amount is rounded up to the next cent so you reach the target.</p>
   <p class="small">Your funds are saved only in this browser on this device. Nothing is sent anywhere. Clearing your browser data removes them.</p>
 </section>
 
 <section aria-labelledby="faq-h">
   <h2 id="faq-h">Questions</h2>
   <details><summary>What is a sinking fund?</summary><p>A sinking fund is money you set aside a little at a time for a known future cost, such as car repairs, insurance, gifts or a trip, so the cost does not land all at once.</p></details>
-  <details><summary>How many months does the calculator count?</summary><p>It counts the whole months from today to the due date, rounding a partial month up. If the due date is this month or already passed, the full amount still needed is shown as due now.</p></details>
+  <details><summary>How many months does the calculator count?</summary><p>It counts calendar months from this month to the month of the due date, so a fund due in March, set up in November, has 4 months left. If the due date is this month or already passed, the full amount still needed is shown as due now.</p></details>
   <details><summary>Why is a per-paycheck amount sometimes a cent higher than expected?</summary><p>Amounts are rounded up to the next cent so that saving the same amount every time reaches your target. The last deposit may need to be a few cents less.</p></details>
   <details><summary>Is my information stored or shared?</summary><p>No. The page does not send anything anywhere. Your funds are kept in your browser's local storage, which stays on your device.</p></details>
   <p class="small">For planning only, not financial advice.</p>
@@ -168,10 +168,9 @@ function parseDate(s){
   if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)return null;
   return {y:y,m:mo,d:d};
 }
-/* whole months from today to due, partial month rounded up; 0 means due this month or past */
+/* calendar months from this month to the due month (same rule as the tracker spreadsheet); 0 means due this month or past */
 function monthsLeft(today,due){
   var n=(due.y-today.getFullYear())*12+(due.m-(today.getMonth()+1));
-  if(n>0&&due.d>today.getDate())n+=1;
   return n<0?0:n;
 }
 function calcFund(f,today,ppy){
@@ -191,7 +190,8 @@ function calcFund(f,today,ppy){
     var m=Math.max(1,months);
     periods=status==="due"?1:Math.max(1,ceilDiv(m*ppy,12));
     monthly=ceilDiv(needed,m);
-    per=ceilDiv(needed,periods);
+    /* per paycheck = monthly x 12 / paychecks a year, rounded up (same rule as the tracker spreadsheet) */
+    per=status==="due"?needed:ceilDiv(monthly*12,ppy);
   }
   return {target:target,saved:saved,needed:needed,months:months,monthly:monthly,per:per,periods:periods,status:status};
 }

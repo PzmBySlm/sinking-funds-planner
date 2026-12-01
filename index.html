@@ -155,7 +155,7 @@ li{margin-bottom:6px}
   <details><summary>Is my information stored or shared?</summary><p>No. Your funds are never sent anywhere. They are kept in your browser's local storage, which stays on your device. The page only counts visits with a simple anonymous counter.</p></details>
   <p class="small">For planning only, not financial advice.</p>
 </section>
-<footer><p class="small">Guides: <a href="guide.html">How to set up sinking funds</a> | <a href="categories.html">Sinking fund category ideas</a></p></footer>
+<footer><p class="small">Guides: <a href="guide.html">How to set up sinking funds</a> | <a href="categories.html">Sinking fund category ideas</a> | <a href="christmas-fund.html">Christmas fund</a> | <a href="car-repair-fund.html">Car repair fund</a> | <a href="vacation-fund.html">Vacation fund</a></p></footer>
 </div>
 <div id="sheets" class="size-a4" aria-hidden="true"></div>
 
@@ -208,6 +208,17 @@ function totals(rs){
   var t={target:0,saved:0,needed:0,monthly:0,per:0};
   rs.forEach(function(r){t.target+=r.target;t.saved+=r.saved;t.needed+=r.needed;t.monthly+=r.monthly;t.per+=r.per;});
   return t;
+}
+/* Reads ?goal=&target=&saved=&date=&pay= from a query string. Returns only validated values; never HTML. */
+function parsePrefill(qs){
+  var out={},p;
+  try{p=new URLSearchParams(qs||"");}catch(e){return out;}
+  var g=p.get("goal");
+  if(g!==null){g=g.replace(/[\u0000-\u001f\u007f<>]/g,"").trim().slice(0,80);if(g)out.name=g;}
+  ["target","saved"].forEach(function(k){var v=p.get(k);if(v!==null&&/^\d{1,9}(\.\d{1,2})?$/.test(v))out[k]=v;});
+  var d=p.get("date");if(d!==null&&parseDate(d))out.due=d;
+  var pay=p.get("pay");if(pay!==null&&["52","26","24","12"].indexOf(pay)>=0)out.pay=pay;
+  return out;
 }
 /* MATH-END */
 
@@ -339,6 +350,19 @@ $('psize').onchange=function(){state.size=this.value;save();update();};
 $('print').onclick=function(){update();window.print();};
 if($('companion').getAttribute('href')!=='#')$('companionp').hidden=false; /* link stays hidden until a real URL is set */
 load();
+(function(){
+  var pf=parsePrefill(location.search);
+  if(pf.name||pf.target||pf.saved||pf.due){
+    var f={name:pf.name||"",target:pf.target||"",saved:pf.saved||"",due:pf.due||""};
+    var first=funds.length===1&&!funds[0].name&&!funds[0].target&&!funds[0].saved&&!funds[0].due;
+    if(first)funds[0]=f;else funds.push(f);
+  }
+  if(pf.pay)state.sched=pf.pay;
+  if(pf.name||pf.target||pf.saved||pf.due||pf.pay){
+    save();
+    try{history.replaceState(null,"",location.pathname);}catch(e){}
+  }
+})();
 $('sched').value=state.sched;$('psize').value=state.size;
 if(!$('sched').value){state.sched='26';$('sched').value='26'}
 if(!$('psize').value){state.size='a4';$('psize').value='a4'}

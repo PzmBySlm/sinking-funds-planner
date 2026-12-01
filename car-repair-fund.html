@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Repair Sinking Fund Calculator: Maintenance, Registration and Insurance</title>
+<meta name="description" content="Car repair sinking fund calculator guide: list yearly maintenance, repair, registration and insurance costs, turn them into a monthly and per-paycheck amount, with worked examples.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://pzmbyslm.github.io/sinking-funds-planner/car-repair-fund.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pzmbyslm.github.io/sinking-funds-planner/car-repair-fund.html">
+<meta property="og:title" content="Car Repair Sinking Fund Calculator: Maintenance, Registration and Insurance">
+<meta property="og:description" content="Car repair sinking fund calculator guide: list yearly maintenance, repair, registration and insurance costs, turn them into a monthly and per-paycheck amount, with worked examples.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Car Repair Sinking Fund: Maintenance, Registration and Insurance","description":"Car repair sinking fund calculator guide: list yearly maintenance, repair, registration and insurance costs, turn them into a monthly and per-paycheck amount, with worked examples.","url":"https://pzmbyslm.github.io/sinking-funds-planner/car-repair-fund.html","mainEntityOfPage":"https://pzmbyslm.github.io/sinking-funds-planner/car-repair-fund.html","inLanguage":"en-US","datePublished":"2026-12-01","dateModified":"2026-12-01","isPartOf":{"@type":"WebSite","name":"Sinking Funds Planner","url":"https://pzmbyslm.github.io/sinking-funds-planner/"}}]</script>
+<style>
+:root{
+  --ink:#08080b; --paper:#ffffff; --cream:#f7f3ec; --text:#14141a; --muted:#55555f;
+  --line:#d9d4c8; --card:#ffffff; --bg:#f7f3ec; --accent:#08080b; --accent-text:#ffffff;
+  --focus:#5b49e0; --warn:#8a4b00; --warn-bg:#fff3df; --ok:#16672f;
+  --beam:linear-gradient(90deg,#ff4d6d,#ff9f43,#ffe66d,#5ef38c,#3ee0ff,#8b7bff);
+}
+@media (prefers-color-scheme:dark){
+  :root{--text:#f2efe8;--muted:#b4b2ba;--line:#34343f;--card:#14141a;--bg:#08080b;--accent:#f7f3ec;--accent-text:#08080b;--focus:#a99bff;--warn:#ffcf8a;--warn-bg:#2b2112;--ok:#7ee0a0}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Bahnschrift,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+.bar{height:5px;width:96px;background:var(--beam);border-radius:3px;margin:24px 0 16px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.25rem;margin:32px 0 8px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+input,select{width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--muted);border-radius:8px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.row>div{min-width:0}
+@media (min-width:600px){.row.four{grid-template-columns:2fr 1fr 1fr 1fr}.row.two{grid-template-columns:1fr 1fr}}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.ghost{background:transparent;color:var(--text);border-color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media (min-width:600px){.res{grid-template-columns:repeat(4,1fr)}}
+.res div{background:var(--bg);border-radius:8px;padding:8px 10px;min-width:0}
+.res span{display:block;font-size:.75rem;color:var(--muted)}
+.res b{display:block;font-size:1.05rem;overflow-wrap:anywhere}
+.note{font-size:.9rem;margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn)}
+.note.ok{color:var(--ok);background:var(--bg)}
+.total{border-top:5px solid transparent;border-image:var(--beam) 1}
+.total .res{margin-top:6px}
+.small{font-size:.85rem;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+.companion{margin:12px 0 0}
+.companion a{color:var(--text);font-weight:600}
+ol,ul{padding-left:1.2rem}
+li{margin-bottom:6px}
+
+.crumbs{font-size:.85rem;color:var(--muted);margin:16px 0 0}.crumbs a{color:var(--muted)}
+.wrap{max-width:760px}
+main a,footer a{color:var(--text)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--card)}.tw{overflow-x:auto}
+.cta{margin:16px 0}
+.cat li{margin-bottom:8px}
+
+.ex-box{border-left:4px solid var(--focus);padding-left:12px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Sinking Funds Planner</a> &gt; Car Repair Fund</nav>
+<header>
+  <div class="bar" aria-hidden="true"></div>
+  <h1>Car Repair Sinking Fund: Maintenance, Registration and Insurance</h1>
+  <p class="lead">List the yearly costs of keeping a vehicle on the road, turn them into a monthly and per-paycheck amount, and see the arithmetic in worked examples.</p>
+</header>
+<main>
+<p>Car costs are predictable in a loose way: you know the oil change, the registration renewal and the insurance bill are coming, and you know something will eventually need fixing, even if you do not know when. A car sinking fund spreads those costs over the year. The examples use the same math as the free <a href="./">Sinking Funds Planner</a>.</p>
+
+<h2>Step 1: List the yearly costs</h2>
+<p>Split car costs into two kinds, because they are planned differently:</p>
+<ul>
+<li><b>Repeating maintenance and repairs.</b> Oil changes, tires, brakes, a battery, wipers, and a cushion for repairs. Costs that happen every few years are divided by the number of years. A set of tires at $800 that lasts about 4 years counts as $800 / 4 = $200 a year.</li>
+<li><b>Renewals with a date.</b> Registration, inspection or emissions fees, license plates and insurance premiums. These have a known month, so they work well as a fund with a due date.</li>
+</ul>
+<p>Use your own receipts and renewal notices for the numbers. A quote from a shop or the amount on last year's bill is better than a guess.</p>
+
+<h2>Step 2: Turn the list into a yearly number</h2>
+<p>Here is an example of a maintenance and repair list (amounts are made up for the arithmetic):</p>
+<div class="tw"><table>
+<tr><th>Item</th><th>How we got it</th><th>Per year</th></tr>
+<tr><td>Oil changes</td><td>4 per year x $75</td><td>$300.00</td></tr>
+<tr><td>Tires</td><td>$800 every 4 years</td><td>$200.00</td></tr>
+<tr><td>Brake pads</td><td>$350 every 2 years</td><td>$175.00</td></tr>
+<tr><td>Repair cushion</td><td>Your own estimate</td><td>$250.00</td></tr>
+<tr><td><b>Total</b></td><td>300 + 200 + 175 + 250</td><td><b>$925.00</b></td></tr>
+</table></div>
+
+<h2>Step 3: Monthly and per-paycheck amounts</h2>
+<p><b>Still needed = target minus already saved.<br>Per month = still needed divided by months left, rounded up to the next cent.<br>Per paycheck = per month times 12, divided by paychecks a year, rounded up to the next cent.</b></p>
+<p>The planner counts calendar months from this month to the due month. For a repeating yearly cost with a rolling fund, set the due date to the same month next year (12 months), save toward it, spend from the fund as bills come, and start the next year the same way.</p>
+
+<h2>Worked example 1: yearly maintenance and repairs</h2>
+<p>You are paid every two weeks. It is January, the yearly total is $925, nothing is saved, and the due date is January next year (12 months).</p>
+<div class="ex-box"><p>Nothing is saved yet, so the amount still needed is $925.00. Spread over 12 months that is $925.00 divided by 12, which is 77.0833 and rounds up to $77.09 a month. Per paycheck (every two weeks, 26 a year) is $77.09 times 12, divided by 26, exactly $35.58.</p></div>
+<div class="tw"><table>
+<tr><th>Pay schedule</th><th>Target</th><th>Saved</th><th>Months left</th><th>Per month</th><th>Per paycheck</th></tr>
+<tr class="ex" data-target="925" data-saved="0" data-today="2027-01-10" data-due="2028-01-15" data-ppy="26"><td>Every two weeks</td><td>$925.00</td><td>$0.00</td><td>12</td><td>$77.09</td><td>$35.58</td></tr>
+</table></div>
+
+<h2>Worked example 2: registration and insurance renewals</h2>
+<p>You are paid monthly. Registration is $150, an inspection is $40 and the insurance renewal is $1,080. That is 150 + 40 + 1,080 = $1,270, due in September. It is March and you have already put aside $200.</p>
+<div class="ex-box"><p>Still needed is $1,270.00 minus $200.00, which is $1,070.00. Spread over 6 months that is $1,070.00 divided by 6, which is 178.3333 and rounds up to $178.34 a month. Per paycheck (monthly, 12 a year) is $178.34 times 12, divided by 12, exactly $178.34.</p></div>
+<div class="tw"><table>
+<tr><th>Pay schedule</th><th>Target</th><th>Saved</th><th>Months left</th><th>Per month</th><th>Per paycheck</th></tr>
+<tr class="ex" data-target="1270" data-saved="200" data-today="2027-03-05" data-due="2027-09-01" data-ppy="12"><td>Monthly</td><td>$1,270.00</td><td>$200.00</td><td>6</td><td>$178.34</td><td>$178.34</td></tr>
+</table></div>
+
+<h2>Worked example 3: a set of tires</h2>
+<p>You are paid weekly. Your tires are wearing and a quote for a set is $840. You plan to buy them in October and it is April with nothing saved.</p>
+<div class="ex-box"><p>Nothing is saved yet, so the amount still needed is $840.00. Spread over 6 months that is $840.00 divided by 6, exactly $140.00 a month. Per paycheck (weekly, 52 a year) is $140.00 times 12, divided by 52, which is 32.3077 and rounds up to $32.31.</p></div>
+<div class="tw"><table>
+<tr><th>Pay schedule</th><th>Target</th><th>Saved</th><th>Months left</th><th>Per month</th><th>Per paycheck</th></tr>
+<tr class="ex" data-target="840" data-saved="0" data-today="2027-04-12" data-due="2027-10-01" data-ppy="52"><td>Weekly</td><td>$840.00</td><td>$0.00</td><td>6</td><td>$140.00</td><td>$32.31</td></tr>
+</table></div>
+
+<h2>Common pitfalls</h2>
+<ul>
+<li><b>Mixing repeating costs and dated bills.</b> Keep repairs in one fund and renewals in another, so you can see which is on track.</li>
+<li><b>Forgetting the years-apart costs.</b> Tires, brakes and a battery do not show up every year, but they do show up. Divide them across the years they last.</li>
+<li><b>Using the wrong due month.</b> A renewal in September needs a September due date. Check the notice.</li>
+<li><b>Never updating.</b> Quotes and premiums change. Review the targets when a new bill arrives.</li>
+<li><b>Treating the fund as spending money.</b> When you use it for a repair, write the amount down and see what is left.</li>
+</ul>
+
+<h2>Questions</h2>
+<details><summary>Should I use one fund or several?</summary><p>Either works. One fund for maintenance and repairs plus one for registration and insurance keeps the numbers simple. Add a third for a big item like tires if you want to see it on its own.</p></details>
+<details><summary>What if a repair costs more than the fund holds?</summary><p>The fund only holds what you have set aside so far. Note the shortfall and decide how to cover it. Afterward, raise the target in the planner so next year's monthly amount reflects what actually happened.</p></details>
+<details><summary>Why does the per-paycheck amount have extra cents?</summary><p>Amounts are rounded up to the next cent so that saving the same amount each time reaches the target. The last deposit may need to be a few cents less.</p></details>
+<div class="card cta"><p style="margin:0"><b>Try it with your own numbers.</b> <a href="index.html?goal=Car%20repairs&amp;target=925&amp;saved=0&amp;date=2028-01-15&amp;pay=26">Open the planner with this goal filled in</a> and change the target, date and pay schedule. The planner counts months from today's date, so your months left may differ from the examples. See also the <a href="guide.html">step-by-step guide</a> and the <a href="categories.html">list of sinking fund categories</a>.</p></div>
+<p class="small">General budgeting information only. It is not financial, tax or legal advice. Examples use made-up amounts to show the arithmetic.</p>
+</main>
+<footer>
+  <p class="small">For planning only, not financial advice. Your funds in the planner are saved only in your browser and never sent anywhere. This page counts visits with a simple hit counter (hits.sh), which uses no cookies and never sees what you type.<img src="https://hits.sh/pzmbyslm.github.io/sinking-funds-planner-car-repair-fund.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" referrerpolicy="no-referrer"></p>
+  <p class="small">More: <a href="./">Planner</a> | <a href="guide.html">How to set up sinking funds</a> | <a href="categories.html">Category ideas</a> | <a href="christmas-fund.html">Christmas fund planner</a> | <a href="vacation-fund.html">Vacation fund planner</a></p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Sinking Fund Calculator: Monthly and Per-Paycheck Amounts</title>
+<meta name="description" content="Free Christmas sinking fund calculator guide: set a target from last year, count the months left and split it per paycheck, with worked examples and a free planner.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://pzmbyslm.github.io/sinking-funds-planner/christmas-fund.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pzmbyslm.github.io/sinking-funds-planner/christmas-fund.html">
+<meta property="og:title" content="Christmas Sinking Fund Calculator: Monthly and Per-Paycheck Amounts">
+<meta property="og:description" content="Free Christmas sinking fund calculator guide: set a target from last year, count the months left and split it per paycheck, with worked examples and a free planner.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Christmas Sinking Fund Calculator","description":"Free Christmas sinking fund calculator guide: set a target from last year, count the months left and split it per paycheck, with worked examples and a free planner.","url":"https://pzmbyslm.github.io/sinking-funds-planner/christmas-fund.html","mainEntityOfPage":"https://pzmbyslm.github.io/sinking-funds-planner/christmas-fund.html","inLanguage":"en-US","datePublished":"2026-12-01","dateModified":"2026-12-01","isPartOf":{"@type":"WebSite","name":"Sinking Funds Planner","url":"https://pzmbyslm.github.io/sinking-funds-planner/"}}]</script>
+<style>
+:root{
+  --ink:#08080b; --paper:#ffffff; --cream:#f7f3ec; --text:#14141a; --muted:#55555f;
+  --line:#d9d4c8; --card:#ffffff; --bg:#f7f3ec; --accent:#08080b; --accent-text:#ffffff;
+  --focus:#5b49e0; --warn:#8a4b00; --warn-bg:#fff3df; --ok:#16672f;
+  --beam:linear-gradient(90deg,#ff4d6d,#ff9f43,#ffe66d,#5ef38c,#3ee0ff,#8b7bff);
+}
+@media (prefers-color-scheme:dark){
+  :root{--text:#f2efe8;--muted:#b4b2ba;--line:#34343f;--card:#14141a;--bg:#08080b;--accent:#f7f3ec;--accent-text:#08080b;--focus:#a99bff;--warn:#ffcf8a;--warn-bg:#2b2112;--ok:#7ee0a0}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Bahnschrift,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+.bar{height:5px;width:96px;background:var(--beam);border-radius:3px;margin:24px 0 16px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.25rem;margin:32px 0 8px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+input,select{width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--muted);border-radius:8px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.row>div{min-width:0}
+@media (min-width:600px){.row.four{grid-template-columns:2fr 1fr 1fr 1fr}.row.two{grid-template-columns:1fr 1fr}}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.ghost{background:transparent;color:var(--text);border-color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media (min-width:600px){.res{grid-template-columns:repeat(4,1fr)}}
+.res div{background:var(--bg);border-radius:8px;padding:8px 10px;min-width:0}
+.res span{display:block;font-size:.75rem;color:var(--muted)}
+.res b{display:block;font-size:1.05rem;overflow-wrap:anywhere}
+.note{font-size:.9rem;margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn)}
+.note.ok{color:var(--ok);background:var(--bg)}
+.total{border-top:5px solid transparent;border-image:var(--beam) 1}
+.total .res{margin-top:6px}
+.small{font-size:.85rem;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+.companion{margin:12px 0 0}
+.companion a{color:var(--text);font-weight:600}
+ol,ul{padding-left:1.2rem}
+li{margin-bottom:6px}
+
+.crumbs{font-size:.85rem;color:var(--muted);margin:16px 0 0}.crumbs a{color:var(--muted)}
+.wrap{max-width:760px}
+main a,footer a{color:var(--text)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--card)}.tw{overflow-x:auto}
+.cta{margin:16px 0}
+.cat li{margin-bottom:8px}
+
+.ex-box{border-left:4px solid var(--focus);padding-left:12px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Sinking Funds Planner</a> &gt; Christmas Fund</nav>
+<header>
+  <div class="bar" aria-hidden="true"></div>
+  <h1>Christmas Sinking Fund Calculator</h1>
+  <p class="lead">How to set a holiday gift target from last year, count the months left, and turn it into a monthly and per-paycheck amount, with worked examples you can check.</p>
+</header>
+<main>
+<p>A Christmas sinking fund is a small pot you build all year so December costs are already covered. This page shows how to pick a target, count the months, and split the amount across your paychecks. Every number below is worked out the same way as the free <a href="./">Sinking Funds Planner</a>, so you can type the same figures in and get the same answers.</p>
+
+<h2>Step 1: Set the target from last year</h2>
+<p>The most reliable starting point is what you actually spent last December. Look through last year's statements from November to early January and add up the holiday costs in a few groups:</p>
+<ul>
+<li><b>Gifts</b> for family, friends, coworkers and teachers.</li>
+<li><b>Extras</b> such as cards, postage, wrapping and decorations.</li>
+<li><b>Food and hosting</b> for meals and gatherings.</li>
+<li><b>Travel</b> to see family, if you go.</li>
+</ul>
+<p>For example, suppose last year's total was $450 on gifts, $40 on cards and wrapping, $200 on food and $90 on travel. Added up: 450 + 40 + 200 + 90 = $780. Prices and plans change, so round up to a number you can plan around, here $800. That is the target.</p>
+<p>If you do not have last year's figures, list each person and event this year, write a rough amount next to each, and add them up. Adjust the list before you start saving, because it is easier to change a plan than a promise.</p>
+
+<h2>Step 2: Count the months left</h2>
+<p>The planner counts calendar months from this month to the month of your due date. Set the due date to the month you will spend the money, usually early December or the month you start shopping. If you set the fund up in February and the due date is in December, there are 10 months left (December is month 12, February is month 2, and 12 minus 2 is 10). If the due date is this month or has passed, the whole amount still needed shows as due now.</p>
+
+<h2>Step 3: Work out the monthly and per-paycheck amount</h2>
+<p><b>Still needed = target minus already saved.<br>Per month = still needed divided by months left, rounded up to the next cent.<br>Per paycheck = per month times 12, divided by paychecks a year, rounded up to the next cent.</b></p>
+<p>Paychecks a year: 52 if you are paid weekly, 26 if every two weeks, 24 if twice a month, 12 if monthly.</p>
+
+<h2>Worked example 1: an early start</h2>
+<p>You are paid every two weeks. It is February and you set an $800 target with nothing saved and a due date in December.</p>
+<div class="ex-box"><p>Nothing is saved yet, so the amount still needed is $800.00. Spread over 10 months that is $800.00 divided by 10, exactly $80.00 a month. Per paycheck (every two weeks, 26 a year) is $80.00 times 12, divided by 26, which is 36.9231 and rounds up to $36.93.</p></div>
+<p>The same $800 over the same 10 months looks like this on each pay schedule:</p>
+<div class="tw"><table>
+<tr><th>Pay schedule</th><th>Target</th><th>Saved</th><th>Months left</th><th>Per month</th><th>Per paycheck</th></tr>
+<tr class="ex" data-target="800" data-saved="0" data-today="2027-02-10" data-due="2027-12-01" data-ppy="26"><td>Every two weeks</td><td>$800.00</td><td>$0.00</td><td>10</td><td>$80.00</td><td>$36.93</td></tr>
+<tr class="ex" data-target="800" data-saved="0" data-today="2027-02-10" data-due="2027-12-01" data-ppy="52"><td>Weekly</td><td>$800.00</td><td>$0.00</td><td>10</td><td>$80.00</td><td>$18.47</td></tr>
+<tr class="ex" data-target="800" data-saved="0" data-today="2027-02-10" data-due="2027-12-01" data-ppy="24"><td>Twice a month</td><td>$800.00</td><td>$0.00</td><td>10</td><td>$80.00</td><td>$40.00</td></tr>
+<tr class="ex" data-target="800" data-saved="0" data-today="2027-02-10" data-due="2027-12-01" data-ppy="12"><td>Monthly</td><td>$800.00</td><td>$0.00</td><td>10</td><td>$80.00</td><td>$80.00</td></tr>
+</table></div>
+<p>Notice the biweekly amount is a little less than half of the monthly amount. A 26-payment year has two months with three paychecks, so each payment can be smaller.</p>
+
+<h2>Worked example 2: starting in the summer</h2>
+<p>You are paid twice a month. It is August, your target is $600, and you already put $50 aside. The due date is in December.</p>
+<div class="ex-box"><p>Still needed is $600.00 minus $50.00, which is $550.00. Spread over 4 months that is $550.00 divided by 4, exactly $137.50 a month. Per paycheck (twice a month, 24 a year) is $137.50 times 12, divided by 24, exactly $68.75.</p></div>
+<div class="tw"><table>
+<tr><th>Pay schedule</th><th>Target</th><th>Saved</th><th>Months left</th><th>Per month</th><th>Per paycheck</th></tr>
+<tr class="ex" data-target="600" data-saved="50" data-today="2027-08-15" data-due="2027-12-01" data-ppy="24"><td>Twice a month</td><td>$600.00</td><td>$50.00</td><td>4</td><td>$137.50</td><td>$68.75</td></tr>
+</table></div>
+
+<h2>Worked example 3: a late start</h2>
+<p>You are paid weekly. It is October, your target is $1,000, and you have $100 saved. The due date is in December, so there are only 2 months left.</p>
+<div class="ex-box"><p>Still needed is $1,000.00 minus $100.00, which is $900.00. Spread over 2 months that is $900.00 divided by 2, exactly $450.00 a month. Per paycheck (weekly, 52 a year) is $450.00 times 12, divided by 52, which is 103.8462 and rounds up to $103.85.</p></div>
+<div class="tw"><table>
+<tr><th>Pay schedule</th><th>Target</th><th>Saved</th><th>Months left</th><th>Per month</th><th>Per paycheck</th></tr>
+<tr class="ex" data-target="1000" data-saved="100" data-today="2027-10-05" data-due="2027-12-01" data-ppy="52"><td>Weekly</td><td>$1,000.00</td><td>$100.00</td><td>2</td><td>$450.00</td><td>$103.85</td></tr>
+</table></div>
+<p>A short runway means a large payment. If that is more than you can set aside, lower the target (fewer or smaller gifts), or use the planner with a smaller target to see what each change does. Starting earlier next year is the easiest fix for an amount like this.</p>
+
+<h2>Common pitfalls</h2>
+<ul>
+<li><b>Forgetting the extras.</b> Cards, postage, wrapping, food and travel often add up to more than people expect. Include them in the list.</li>
+<li><b>Starting too late.</b> The fewer months you have, the larger each payment. Count backward from the month you start shopping, not from December 25.</li>
+<li><b>No separate place for the money.</b> If the fund sits in your everyday balance, it is hard to tell what is spoken for. Track the balance on its own line or in its own account.</li>
+<li><b>Using a guess instead of last year's number.</b> Check the statements. It takes ten minutes and gives you a real target.</li>
+<li><b>Not rechecking.</b> If prices or your gift list change, update the target. The planner recalculates when you edit the numbers.</li>
+<li><b>Missing a month.</b> Add the missed amount to the remaining months, or move the due date. Typing the new saved amount into the planner shows the new payment.</li>
+</ul>
+
+<h2>Questions</h2>
+<details><summary>When should I start a Christmas fund?</summary><p>As soon as you can after the last holiday ends. Each extra month lowers the amount you set aside each time. The examples above show the same kind of goal costing about $80 a month with 10 months, and $450 a month with 2.</p></details>
+<details><summary>Should the fund include food and travel?</summary><p>That is up to you. Many people keep gifts in one fund and food or travel in another so each has its own target and balance. You can add as many funds as you like in the planner.</p></details>
+<details><summary>Why does the per-paycheck amount have extra cents?</summary><p>Amounts are rounded up to the next cent so that saving the same amount each time reaches the target. The last deposit may need to be a few cents less.</p></details>
+<div class="card cta"><p style="margin:0"><b>Try it with your own numbers.</b> <a href="index.html?goal=Christmas&amp;target=800&amp;saved=0&amp;date=2027-12-01&amp;pay=26">Open the planner with this goal filled in</a> and change the target, date and pay schedule. The planner counts months from today's date, so your months left may differ from the examples. See also the <a href="guide.html">step-by-step guide</a> and the <a href="categories.html">list of sinking fund categories</a>.</p></div>
+<p class="small">General budgeting information only. It is not financial, tax or legal advice. Examples use made-up amounts to show the arithmetic.</p>
+</main>
+<footer>
+  <p class="small">For planning only, not financial advice. Your funds in the planner are saved only in your browser and never sent anywhere. This page counts visits with a simple hit counter (hits.sh), which uses no cookies and never sees what you type.<img src="https://hits.sh/pzmbyslm.github.io/sinking-funds-planner-christmas-fund.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" referrerpolicy="no-referrer"></p>
+  <p class="small">More: <a href="./">Planner</a> | <a href="guide.html">How to set up sinking funds</a> | <a href="categories.html">Category ideas</a> | <a href="car-repair-fund.html">Car repair fund planner</a> | <a href="vacation-fund.html">Vacation fund planner</a></p>
+</footer>
+</div>
+</body>
+</html>

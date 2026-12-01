@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacation Sinking Fund Calculator: Trip Savings Per Paycheck</title>
+<meta name="description" content="Vacation sinking fund calculator guide: set a trip target and date, then see the monthly amount and the split for weekly, biweekly, twice-a-month or monthly pay, with worked examples.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://pzmbyslm.github.io/sinking-funds-planner/vacation-fund.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pzmbyslm.github.io/sinking-funds-planner/vacation-fund.html">
+<meta property="og:title" content="Vacation Sinking Fund Calculator: Trip Savings Per Paycheck">
+<meta property="og:description" content="Vacation sinking fund calculator guide: set a trip target and date, then see the monthly amount and the split for weekly, biweekly, twice-a-month or monthly pay, with worked examples.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Vacation Sinking Fund Calculator","description":"Vacation sinking fund calculator guide: set a trip target and date, then see the monthly amount and the split for weekly, biweekly, twice-a-month or monthly pay, with worked examples.","url":"https://pzmbyslm.github.io/sinking-funds-planner/vacation-fund.html","mainEntityOfPage":"https://pzmbyslm.github.io/sinking-funds-planner/vacation-fund.html","inLanguage":"en-US","datePublished":"2026-12-01","dateModified":"2026-12-01","isPartOf":{"@type":"WebSite","name":"Sinking Funds Planner","url":"https://pzmbyslm.github.io/sinking-funds-planner/"}}]</script>
+<style>
+:root{
+  --ink:#08080b; --paper:#ffffff; --cream:#f7f3ec; --text:#14141a; --muted:#55555f;
+  --line:#d9d4c8; --card:#ffffff; --bg:#f7f3ec; --accent:#08080b; --accent-text:#ffffff;
+  --focus:#5b49e0; --warn:#8a4b00; --warn-bg:#fff3df; --ok:#16672f;
+  --beam:linear-gradient(90deg,#ff4d6d,#ff9f43,#ffe66d,#5ef38c,#3ee0ff,#8b7bff);
+}
+@media (prefers-color-scheme:dark){
+  :root{--text:#f2efe8;--muted:#b4b2ba;--line:#34343f;--card:#14141a;--bg:#08080b;--accent:#f7f3ec;--accent-text:#08080b;--focus:#a99bff;--warn:#ffcf8a;--warn-bg:#2b2112;--ok:#7ee0a0}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Bahnschrift,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+.bar{height:5px;width:96px;background:var(--beam);border-radius:3px;margin:24px 0 16px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.25rem;margin:32px 0 8px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+input,select{width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--muted);border-radius:8px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.row>div{min-width:0}
+@media (min-width:600px){.row.four{grid-template-columns:2fr 1fr 1fr 1fr}.row.two{grid-template-columns:1fr 1fr}}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.ghost{background:transparent;color:var(--text);border-color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media (min-width:600px){.res{grid-template-columns:repeat(4,1fr)}}
+.res div{background:var(--bg);border-radius:8px;padding:8px 10px;min-width:0}
+.res span{display:block;font-size:.75rem;color:var(--muted)}
+.res b{display:block;font-size:1.05rem;overflow-wrap:anywhere}
+.note{font-size:.9rem;margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn)}
+.note.ok{color:var(--ok);background:var(--bg)}
+.total{border-top:5px solid transparent;border-image:var(--beam) 1}
+.total .res{margin-top:6px}
+.small{font-size:.85rem;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+.companion{margin:12px 0 0}
+.companion a{color:var(--text);font-weight:600}
+ol,ul{padding-left:1.2rem}
+li{margin-bottom:6px}
+
+.crumbs{font-size:.85rem;color:var(--muted);margin:16px 0 0}.crumbs a{color:var(--muted)}
+.wrap{max-width:760px}
+main a,footer a{color:var(--text)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--card)}.tw{overflow-x:auto}
+.cta{margin:16px 0}
+.cat li{margin-bottom:8px}
+
+.ex-box{border-left:4px solid var(--focus);padding-left:12px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Sinking Funds Planner</a> &gt; Vacation Fund</nav>
+<header>
+  <div class="bar" aria-hidden="true"></div>
+  <h1>Vacation Sinking Fund Calculator</h1>
+  <p class="lead">Pick a trip target and a date, then split it into a monthly amount and a per-paycheck amount for any pay schedule, with worked examples.</p>
+</header>
+<main>
+<p>A vacation fund turns "someday" into a target, a date and a regular deposit. This page shows how to put a number on a trip and how to split it over weekly, every-two-week, twice-a-month or monthly pay. The arithmetic matches the free <a href="./">Sinking Funds Planner</a>.</p>
+
+<h2>Step 1: Add up the trip</h2>
+<p>List each cost, estimate it from real prices, and add them up. Typical groups are transport (flights, fuel, parking, tickets), lodging, food, activities and a cushion for things you did not think of. Here is an example list (made-up amounts):</p>
+<div class="tw"><table>
+<tr><th>Item</th><th>How we got it</th><th>Amount</th></tr>
+<tr><td>Flights</td><td>Quoted fare</td><td>$640.00</td></tr>
+<tr><td>Lodging</td><td>5 nights x $120</td><td>$600.00</td></tr>
+<tr><td>Food</td><td>7 days x $50</td><td>$350.00</td></tr>
+<tr><td>Activities</td><td>Your list</td><td>$200.00</td></tr>
+<tr><td>Subtotal</td><td>640 + 600 + 350 + 200</td><td>$1,790.00</td></tr>
+<tr><td>Cushion</td><td>10% of 1,790</td><td>$179.00</td></tr>
+<tr><td><b>Target</b></td><td>1,790 + 179</td><td><b>$1,969.00</b></td></tr>
+</table></div>
+<p>Prices move, so recheck the list as you book. A cushion is optional but small surprises are common on trips.</p>
+
+<h2>Step 2: Choose the date and count months</h2>
+<p>Set the due date to the month you need the money, which may be before the trip if you will book flights or lodging early. The planner counts calendar months from this month to the due month. Set up in January with a July due date and you have 6 months (7 minus 1). If the due date is this month or has passed, the whole amount is due now.</p>
+
+<h2>Step 3: Split it per paycheck</h2>
+<p><b>Still needed = target minus already saved.<br>Per month = still needed divided by months left, rounded up to the next cent.<br>Per paycheck = per month times 12, divided by paychecks a year, rounded up to the next cent.</b></p>
+
+<h2>Worked example 1: the same trip on four pay schedules</h2>
+<p>The target is $2,400, you already have $300 saved, it is January, and the due date is July. The still-needed amount is 2,400 minus 300, which is $2,100. Over 6 months that is exactly $350.00 a month. Per paycheck depends on how often you are paid:</p>
+<div class="tw"><table>
+<tr><th>Pay schedule</th><th>Target</th><th>Saved</th><th>Months left</th><th>Per month</th><th>Per paycheck</th></tr>
+<tr class="ex" data-target="2400" data-saved="300" data-today="2027-01-20" data-due="2027-07-10" data-ppy="52"><td>Weekly</td><td>$2,400.00</td><td>$300.00</td><td>6</td><td>$350.00</td><td>$80.77</td></tr>
+<tr class="ex" data-target="2400" data-saved="300" data-today="2027-01-20" data-due="2027-07-10" data-ppy="26"><td>Every two weeks</td><td>$2,400.00</td><td>$300.00</td><td>6</td><td>$350.00</td><td>$161.54</td></tr>
+<tr class="ex" data-target="2400" data-saved="300" data-today="2027-01-20" data-due="2027-07-10" data-ppy="24"><td>Twice a month</td><td>$2,400.00</td><td>$300.00</td><td>6</td><td>$350.00</td><td>$175.00</td></tr>
+<tr class="ex" data-target="2400" data-saved="300" data-today="2027-01-20" data-due="2027-07-10" data-ppy="12"><td>Monthly</td><td>$2,400.00</td><td>$300.00</td><td>6</td><td>$350.00</td><td>$350.00</td></tr>
+</table></div>
+<p>Weekly: $350.00 x 12 = $4,200, divided by 52 is 80.7692, rounded up to $80.77. Every two weeks: $4,200 divided by 26 is 161.5385, rounded up to $161.54. Twice a month: $4,200 divided by 24 is exactly $175.00. Monthly: $4,200 divided by 12 is exactly $350.00.</p>
+
+<h2>Worked example 2: a trip later in the year</h2>
+<p>You are paid every two weeks. It is March, your target is $1,850 and you have nothing saved yet. The due date is December.</p>
+<div class="ex-box"><p>Nothing is saved yet, so the amount still needed is $1,850.00. Spread over 9 months that is $1,850.00 divided by 9, which is 205.5556 and rounds up to $205.56 a month. Per paycheck (every two weeks, 26 a year) is $205.56 times 12, divided by 26, which is 94.8738 and rounds up to $94.88.</p></div>
+<div class="tw"><table>
+<tr><th>Pay schedule</th><th>Target</th><th>Saved</th><th>Months left</th><th>Per month</th><th>Per paycheck</th></tr>
+<tr class="ex" data-target="1850" data-saved="0" data-today="2027-03-08" data-due="2027-12-05" data-ppy="26"><td>Every two weeks</td><td>$1,850.00</td><td>$0.00</td><td>9</td><td>$205.56</td><td>$94.88</td></tr>
+</table></div>
+
+<h2>Worked example 3: using the built-up target</h2>
+<p>You are paid twice a month. You use the $1,969.00 target from the list above, nothing is saved, it is February and the due date is September.</p>
+<div class="ex-box"><p>Nothing is saved yet, so the amount still needed is $1,969.00. Spread over 7 months that is $1,969.00 divided by 7, which is 281.2857 and rounds up to $281.29 a month. Per paycheck (twice a month, 24 a year) is $281.29 times 12, divided by 24, which is 140.6450 and rounds up to $140.65.</p></div>
+<div class="tw"><table>
+<tr><th>Pay schedule</th><th>Target</th><th>Saved</th><th>Months left</th><th>Per month</th><th>Per paycheck</th></tr>
+<tr class="ex" data-target="1969" data-saved="0" data-today="2027-02-14" data-due="2027-09-20" data-ppy="24"><td>Twice a month</td><td>$1,969.00</td><td>$0.00</td><td>7</td><td>$281.29</td><td>$140.65</td></tr>
+</table></div>
+
+<h2>Common pitfalls</h2>
+<ul>
+<li><b>Leaving out costs that are not on the ticket.</b> Baggage, parking, local transport, tips and souvenirs add up. Put them on the list.</li>
+<li><b>Picking the trip date instead of the payment date.</b> If you pay for flights or lodging months before, use that earlier month as the due date.</li>
+<li><b>Ignoring the pay schedule.</b> A weekly payment is smaller than a monthly one, but there are more of them. The planner shows the right amount for each schedule.</li>
+<li><b>Treating the target as fixed.</b> Prices change before you book. Update the target and the planner shows the new payment right away.</li>
+<li><b>Dipping into the fund.</b> If you do, note it and put it back. A separate account or a clear line in your tracker helps.</li>
+</ul>
+
+<h2>Questions</h2>
+<details><summary>How do I choose how much to save per month?</summary><p>Start from the trip cost and the date, not from what feels comfortable. If the per-paycheck number is too high, move the date later or lower the target, and watch the planner update.</p></details>
+<details><summary>Can I have more than one trip fund?</summary><p>Yes. Add one fund per trip, each with its own target and date. The planner also shows the total per month and per paycheck across all funds.</p></details>
+<details><summary>Why does the per-paycheck amount have extra cents?</summary><p>Amounts are rounded up to the next cent so that saving the same amount each time reaches the target. The last deposit may need to be a few cents less.</p></details>
+<div class="card cta"><p style="margin:0"><b>Try it with your own numbers.</b> <a href="index.html?goal=Vacation&amp;target=2400&amp;saved=300&amp;date=2027-07-10&amp;pay=26">Open the planner with this goal filled in</a> and change the target, date and pay schedule. The planner counts months from today's date, so your months left may differ from the examples. See also the <a href="guide.html">step-by-step guide</a> and the <a href="categories.html">list of sinking fund categories</a>.</p></div>
+<p class="small">General budgeting information only. It is not financial, tax or legal advice. Examples use made-up amounts to show the arithmetic.</p>
+</main>
+<footer>
+  <p class="small">For planning only, not financial advice. Your funds in the planner are saved only in your browser and never sent anywhere. This page counts visits with a simple hit counter (hits.sh), which uses no cookies and never sees what you type.<img src="https://hits.sh/pzmbyslm.github.io/sinking-funds-planner-vacation-fund.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" referrerpolicy="no-referrer"></p>
+  <p class="small">More: <a href="./">Planner</a> | <a href="guide.html">How to set up sinking funds</a> | <a href="categories.html">Category ideas</a> | <a href="christmas-fund.html">Christmas fund planner</a> | <a href="car-repair-fund.html">Car repair fund planner</a></p>
+</footer>
+</div>
+</body>
+</html>

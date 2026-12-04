@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Car Repair Sinking Fund Calculator: Maintenance, Registration and Insurance</title>
-<meta name="description" content="Car repair sinking fund calculator guide: list yearly maintenance, repair, registration and insurance costs, turn them into a monthly and per-paycheck amount, with worked examples.">
+<meta name="description" content="Car repair sinking fund calculator guide: list yearly maintenance, repair, registration and insurance costs, then get a monthly and per-paycheck amount.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://pzmbyslm.github.io/sinking-funds-planner/car-repair-fund.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://pzmbyslm.github.io/sinking-funds-planner/car-repair-fund.html">
 <meta property="og:title" content="Car Repair Sinking Fund Calculator: Maintenance, Registration and Insurance">
-<meta property="og:description" content="Car repair sinking fund calculator guide: list yearly maintenance, repair, registration and insurance costs, turn them into a monthly and per-paycheck amount, with worked examples.">
+<meta property="og:description" content="Car repair sinking fund calculator guide: list yearly maintenance, repair, registration and insurance costs, then get a monthly and per-paycheck amount.">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Car Repair Sinking Fund: Maintenance, Registration and Insurance","description":"Car repair sinking fund calculator guide: list yearly maintenance, repair, registration and insurance costs, turn them into a monthly and per-paycheck amount, with worked examples.","url":"https://pzmbyslm.github.io/sinking-funds-planner/car-repair-fund.html","mainEntityOfPage":"https://pzmbyslm.github.io/sinking-funds-planner/car-repair-fund.html","inLanguage":"en-US","datePublished":"2026-12-01","dateModified":"2026-12-01","isPartOf":{"@type":"WebSite","name":"Sinking Funds Planner","url":"https://pzmbyslm.github.io/sinking-funds-planner/"}}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Car Repair Sinking Fund: Maintenance, Registration and Insurance","description":"Car repair sinking fund calculator guide: list yearly maintenance, repair, registration and insurance costs, then get a monthly and per-paycheck amount.","url":"https://pzmbyslm.github.io/sinking-funds-planner/car-repair-fund.html","mainEntityOfPage":"https://pzmbyslm.github.io/sinking-funds-planner/car-repair-fund.html","inLanguage":"en-US","datePublished":"2026-12-01","dateModified":"2026-12-01","isPartOf":{"@type":"WebSite","name":"Sinking Funds Planner","url":"https://pzmbyslm.github.io/sinking-funds-planner/"}}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
 <style>
+@font-face{font-family:"Outfit Fallback";src:local("Bahnschrift"),local("Arial");font-weight:100 900;size-adjust:98%}
 :root{
   color-scheme:dark;
   --band:#0e0f10; --bg:#141517; --card:#1e1f22; --card2:#27292d; --line:#36383d; --edge:#6e7076;
   --text:#f1eee8; --muted:#9c978d; --accent:#ff9f43; --accent-hi:#ffb066; --accent-text:#111111;
   --focus:#ff9f43; --warn:#ffcf8a; --warn-bg:#2b2112; --ok:#6fcfa0;
-  --font:"Outfit",Bahnschrift,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --font:"Outfit","Outfit Fallback",Bahnschrift,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -63,6 +65,10 @@ summary::marker{color:var(--accent)}
 details p{margin:8px 0 0}
 .companion{margin:16px 0 0}
 .companion a{color:var(--text);font-weight:600}
+/* tap targets: links outside running text are at least 24 px tall, 44 px on small screens */
+.companion a{display:inline-flex;align-items:center;min-height:44px}
+.crumbs a,footer a{display:inline-block;min-height:24px;line-height:24px}
+@media (max-width:600px){.crumbs a,footer a{min-height:44px;line-height:44px}}
 a{color:var(--text);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 a:hover{color:var(--accent-hi)}
 ol,ul{padding-left:1.3rem}

@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vacation Sinking Fund Calculator: Trip Savings Per Paycheck</title>
-<meta name="description" content="Vacation sinking fund calculator guide: set a trip target and date, then see the monthly amount and the split for weekly, biweekly, twice-a-month or monthly pay, with worked examples.">
+<meta name="description" content="Vacation sinking fund calculator guide: set a trip target and a date, then see the monthly and per-paycheck amount for weekly, biweekly or monthly pay.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://pzmbyslm.github.io/sinking-funds-planner/vacation-fund.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://pzmbyslm.github.io/sinking-funds-planner/vacation-fund.html">
 <meta property="og:title" content="Vacation Sinking Fund Calculator: Trip Savings Per Paycheck">
-<meta property="og:description" content="Vacation sinking fund calculator guide: set a trip target and date, then see the monthly amount and the split for weekly, biweekly, twice-a-month or monthly pay, with worked examples.">
+<meta property="og:description" content="Vacation sinking fund calculator guide: set a trip target and a date, then see the monthly and per-paycheck amount for weekly, biweekly or monthly pay.">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Vacation Sinking Fund Calculator","description":"Vacation sinking fund calculator guide: set a trip target and date, then see the monthly amount and the split for weekly, biweekly, twice-a-month or monthly pay, with worked examples.","url":"https://pzmbyslm.github.io/sinking-funds-planner/vacation-fund.html","mainEntityOfPage":"https://pzmbyslm.github.io/sinking-funds-planner/vacation-fund.html","inLanguage":"en-US","datePublished":"2026-12-01","dateModified":"2026-12-01","isPartOf":{"@type":"WebSite","name":"Sinking Funds Planner","url":"https://pzmbyslm.github.io/sinking-funds-planner/"}}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Vacation Sinking Fund Calculator","description":"Vacation sinking fund calculator guide: set a trip target and a date, then see the monthly and per-paycheck amount for weekly, biweekly or monthly pay.","url":"https://pzmbyslm.github.io/sinking-funds-planner/vacation-fund.html","mainEntityOfPage":"https://pzmbyslm.github.io/sinking-funds-planner/vacation-fund.html","inLanguage":"en-US","datePublished":"2026-12-01","dateModified":"2026-12-01","isPartOf":{"@type":"WebSite","name":"Sinking Funds Planner","url":"https://pzmbyslm.github.io/sinking-funds-planner/"}}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
 <style>
+@font-face{font-family:"Outfit Fallback";src:local("Bahnschrift"),local("Arial");font-weight:100 900;size-adjust:98%}
 :root{
   color-scheme:dark;
   --band:#0e0f10; --bg:#141517; --card:#1e1f22; --card2:#27292d; --line:#36383d; --edge:#6e7076;
   --text:#f1eee8; --muted:#9c978d; --accent:#ff9f43; --accent-hi:#ffb066; --accent-text:#111111;
   --focus:#ff9f43; --warn:#ffcf8a; --warn-bg:#2b2112; --ok:#6fcfa0;
-  --font:"Outfit",Bahnschrift,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --font:"Outfit","Outfit Fallback",Bahnschrift,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -63,6 +65,10 @@ summary::marker{color:var(--accent)}
 details p{margin:8px 0 0}
 .companion{margin:16px 0 0}
 .companion a{color:var(--text);font-weight:600}
+/* tap targets: links outside running text are at least 24 px tall, 44 px on small screens */
+.companion a{display:inline-flex;align-items:center;min-height:44px}
+.crumbs a,footer a{display:inline-block;min-height:24px;line-height:24px}
+@media (max-width:600px){.crumbs a,footer a{min-height:44px;line-height:44px}}
 a{color:var(--text);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 a:hover{color:var(--accent-hi)}
 ol,ul{padding-left:1.3rem}

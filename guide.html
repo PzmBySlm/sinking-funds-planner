@@ -15,14 +15,16 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"How to Set Up Sinking Funds","description":"A plain guide to sinking funds: what they are, how to pick funds, how to size each one, how to split the amount per paycheck, and common mistakes.","url":"https://pzmbyslm.github.io/sinking-funds-planner/guide.html","mainEntityOfPage":"https://pzmbyslm.github.io/sinking-funds-planner/guide.html","inLanguage":"en-US","datePublished":"2026-12-01","dateModified":"2026-12-01","isPartOf":{"@type":"WebSite","name":"Sinking Funds Planner","url":"https://pzmbyslm.github.io/sinking-funds-planner/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a sinking fund?","acceptedAnswer":{"@type":"Answer","text":"A sinking fund is money you set aside a little at a time for a known future cost, so the cost does not land all at once. The balance builds up until the bill arrives, then you spend it."}},{"@type":"Question","name":"How is a sinking fund different from an emergency fund?","acceptedAnswer":{"@type":"Answer","text":"An emergency fund covers surprises you cannot predict. A sinking fund covers costs you know are coming, even if you do not know the exact date or amount. Many people keep both and track them separately."}},{"@type":"Question","name":"How many sinking funds should I have?","acceptedAnswer":{"@type":"Answer","text":"As many as you have real, repeating costs, but start small. Three to five funds for your biggest or most stressful costs is a workable first set. You can add more later."}},{"@type":"Question","name":"What if I cannot afford the full monthly amount?","acceptedAnswer":{"@type":"Answer","text":"Move the due date back, lower the target, or start with fewer funds. A smaller deposit you keep making is better than a large plan you drop in month two."}},{"@type":"Question","name":"What if I spend the money before the bill arrives?","acceptedAnswer":{"@type":"Answer","text":"Treat it as a loan from the fund: note it on the fund sheet and put it back when you can. Keeping the money in a separate place makes this less likely."}},{"@type":"Question","name":"Do I need a separate account for each fund?","acceptedAnswer":{"@type":"Answer","text":"No. One account can hold several funds as long as you track each fund balance on paper or in the planner. Some people prefer separate accounts because it is harder to spend by accident."}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
 <style>
+@font-face{font-family:"Outfit Fallback";src:local("Bahnschrift"),local("Arial");font-weight:100 900;size-adjust:98%}
 :root{
   color-scheme:dark;
   --band:#0e0f10; --bg:#141517; --card:#1e1f22; --card2:#27292d; --line:#36383d; --edge:#6e7076;
   --text:#f1eee8; --muted:#9c978d; --accent:#ff9f43; --accent-hi:#ffb066; --accent-text:#111111;
   --focus:#ff9f43; --warn:#ffcf8a; --warn-bg:#2b2112; --ok:#6fcfa0;
-  --font:"Outfit",Bahnschrift,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --font:"Outfit","Outfit Fallback",Bahnschrift,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -63,6 +65,10 @@ summary::marker{color:var(--accent)}
 details p{margin:8px 0 0}
 .companion{margin:16px 0 0}
 .companion a{color:var(--text);font-weight:600}
+/* tap targets: links outside running text are at least 24 px tall, 44 px on small screens */
+.companion a{display:inline-flex;align-items:center;min-height:44px}
+.crumbs a,footer a{display:inline-block;min-height:24px;line-height:24px}
+@media (max-width:600px){.crumbs a,footer a{min-height:44px;line-height:44px}}
 a{color:var(--text);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 a:hover{color:var(--accent-hi)}
 ol,ul{padding-left:1.3rem}
